@@ -2,6 +2,9 @@
 
 /// `create-trigger-stmt ::= 'CREATE' [ ( 'TEMP' | 'TEMPORARY' ) ] 'TRIGGER' [ 'IF' 'NOT' 'EXISTS' ] [ schema-name '.' ] trigger-name [ ( 'AFTER' | 'BEFORE' | 'INSTEAD' 'OF' ) ] ( 'DELETE' | 'INSERT' | 'UPDATE' [ 'OF' column-name { ',' column-name } ] ) 'ON' [ schema-name '.' ] table-name [ ( 'FOR' 'EACH' 'ROW' [ 'WHEN' expr ] | 'WHEN' expr ) ] 'BEGIN' ( delete-stmt | insert-stmt | select-stmt | update-stmt ) ';' { ( delete-stmt | insert-stmt | select-stmt | update-stmt ) ';' } 'END'`
 ///
+/// Differs from SQLite's syntax diagram (codegen.json `grammarPatches`):
+/// - parse.y trigger_decl accepts a qualified table name: ON main.t
+///
 /// Not available when SQLite is compiled with `SQLITE_OMIT_TRIGGER`.
 public struct CreateTriggerStatement: Syntax {
     public var create: Create? = nil

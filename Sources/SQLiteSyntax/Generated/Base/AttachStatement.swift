@@ -2,6 +2,9 @@
 
 /// `attach-stmt ::= 'ATTACH' [ 'DATABASE' ] expr 'AS' expr`
 ///
+/// Differs from SQLite's syntax diagram (codegen.json `grammarPatches`):
+/// - parse.y attaches AS any expression, e.g. a bind parameter: ATTACH ? AS ?
+///
 /// Not available when SQLite is compiled with `SQLITE_OMIT_ATTACH`.
 public struct AttachStatement: Syntax {
     public var database: Bool = false

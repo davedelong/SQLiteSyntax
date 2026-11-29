@@ -2,6 +2,9 @@
 
 /// `create-virtual-table-stmt ::= 'CREATE' 'VIRTUAL' 'TABLE' [ 'IF' 'NOT' 'EXISTS' ] [ schema-name '.' ] table-name 'USING' module-name [ '(' [ module-argument { ',' module-argument } ] ')' ]`
 ///
+/// Differs from SQLite's syntax diagram (codegen.json `grammarPatches`):
+/// - parse.y accepts an empty module argument list: USING fts5()
+///
 /// Since SQLite 3.3.7.
 /// Not available when SQLite is compiled with `SQLITE_OMIT_VIRTUALTABLE`.
 public struct CreateVirtualTableStatement: Syntax {

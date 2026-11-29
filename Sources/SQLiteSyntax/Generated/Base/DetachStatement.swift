@@ -2,6 +2,9 @@
 
 /// `detach-stmt ::= 'DETACH' [ 'DATABASE' ] expr`
 ///
+/// Differs from SQLite's syntax diagram (codegen.json `grammarPatches`):
+/// - parse.y detaches any expression, e.g. a bind parameter: DETACH ?
+///
 /// Not available when SQLite is compiled with `SQLITE_OMIT_ATTACH`.
 public struct DetachStatement: Syntax {
     public var database: Bool = false
