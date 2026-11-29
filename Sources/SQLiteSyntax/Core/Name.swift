@@ -9,6 +9,10 @@ import Foundation
 
 public struct Name<T>: Syntax {
     
+    public static func ==(lhs: Self, rhs: Self) -> Bool {
+        lhs.value.lowercased() == rhs.value.lowercased()
+    }
+    
     public var value: String
     
     public init(value: String) where T == Any {
@@ -26,6 +30,10 @@ public struct Name<T>: Syntax {
     /// For the parser, which reads names of every kind.
     init(parsed value: String) {
         self.value = value
+    }
+    
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(value.lowercased())
     }
     
     /// SQLite reads SQL text only up to a NUL, so a name containing one would cut the statement short.
