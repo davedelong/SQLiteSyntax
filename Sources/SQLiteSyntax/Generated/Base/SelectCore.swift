@@ -8,6 +8,8 @@ public indirect enum SelectCore: Syntax {
     /// - `window`: not available when SQLite is compiled with `SQLITE_OMIT_WINDOWFUNC`.
     case select(selection: Selection? = nil, resultColumns: List<ResultColumn>, source: Source? = nil, groupBy: List<Expression>? = nil, having: Expression? = nil, window: List<WindowElement>? = nil)
     /// `values-clause`
+    ///
+    /// Since SQLite 3.8.3.
     case values(Values)
 
     public func validate() throws(SyntaxError) {

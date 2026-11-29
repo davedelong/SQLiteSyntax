@@ -9,8 +9,12 @@ public enum FunctionArguments: Syntax {
     /// `'*'`
     case star
     /// `[ ( 'DISTINCT' | 'ALL' ) ] expr { ',' expr } [ order-by-clause ]`
+    ///
+    /// - `orderBy`: since SQLite 3.44.0.
     case arguments(quantifier: Quantifier? = nil, expressions: List<Expression>, orderBy: OrderBy? = nil)
     /// `order-by-clause`
+    ///
+    /// Since SQLite 3.44.0.
     case orderBy(OrderBy)
 
     public func validate() throws(SyntaxError) {

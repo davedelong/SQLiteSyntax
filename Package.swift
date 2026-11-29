@@ -22,7 +22,9 @@ let package = Package(
         ),
         .testTarget(
             name: "ParsingTests",
-            dependencies: ["SQLiteSyntax"]
+            dependencies: ["SQLiteSyntax"],
+            // Every precompiled macOS sqlite3 on sqlite.org, for BinaryAgreementTests.
+            resources: [.copy("macos-binaries.csv")]
         ),
     ]
 )

@@ -6,6 +6,7 @@ extension FunctionArguments {
             case .star:
                 builder.add("*")
             case .arguments(let quantifier, let expressions, let orderBy):
+                if orderBy != nil { try builder.require(SQLiteVersion(3, 44, 0), for: self) }
                 if let quantifier {
                     try builder.add(quantifier)
                 }
@@ -14,6 +15,7 @@ extension FunctionArguments {
                     try builder.add(orderBy)
                 }
             case .orderBy(let orderBy):
+                try builder.require(SQLiteVersion(3, 44, 0), for: self)
                 try builder.add(orderBy)
         }
     }

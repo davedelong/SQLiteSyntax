@@ -9,6 +9,7 @@ public struct CreateIndexStatement: Syntax {
     public var indexName: Name<Index>
     public var tableName: Name<Table>
     public var indexedColumns: List<IndexedColumn>
+    /// Since SQLite 3.8.0.
     public var `where`: Expression? = nil
 
     public init(unique: Bool = false, ifNotExists: Bool = false, schemaName: Name<Schema>? = nil, indexName: Name<Index>, tableName: Name<Table>, indexedColumns: List<IndexedColumn>, where: Expression? = nil) {

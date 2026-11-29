@@ -6,6 +6,7 @@
 /// Not available when SQLite is compiled with `SQLITE_OMIT_ATTACH`.
 public struct VacuumStatement: Syntax {
     public var schemaName: Name<Schema>? = nil
+    /// Since SQLite 3.27.0.
     public var into: Expression? = nil
 
     public init(schemaName: Name<Schema>? = nil, into: Expression? = nil) {

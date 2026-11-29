@@ -9,6 +9,7 @@ public struct CreateViewStatement: Syntax {
     public var ifNotExists: Bool = false
     public var schemaName: Name<Schema>? = nil
     public var viewName: Name<View>
+    /// Since SQLite 3.9.0.
     public var columnNameList: ColumnNameList? = nil
     public var selectStatement: SelectStatement
 

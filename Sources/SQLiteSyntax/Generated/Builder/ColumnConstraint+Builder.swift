@@ -45,7 +45,6 @@ extension ColumnConstraint.Constraint {
             case .generated(let generatedAlways, let expression, let storage):
                 try builder.require(SQLiteVersion(3, 31, 0), for: self)
                 try builder.disallow(.omitGeneratedColumns, for: self)
-                if generatedAlways { try builder.require(SQLiteVersion(3, 31, 0), for: self) }
                 if generatedAlways { builder.add("GENERATED", "ALWAYS") }
                 builder.add("AS", "(")
                 try builder.add(expression)
@@ -94,11 +93,11 @@ extension ColumnConstraint.Constraint.Default.Sign {
 
 extension ColumnConstraint.Constraint.Storage {
     public func build(using builder: inout SyntaxBuilder) throws(SyntaxError) {
+        try builder.require(SQLiteVersion(3, 31, 0), for: self)
         switch self {
             case .stored:
                 builder.add("STORED")
             case .virtual:
-                try builder.require(SQLiteVersion(3, 3, 7), for: self)
                 builder.add("VIRTUAL")
         }
     }

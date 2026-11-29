@@ -216,19 +216,23 @@ struct CorpusTests {
     static func sqliteVerdict(_ sql: String) -> Verdict {
         let message = sqliteMessage(sql)
         if message.isEmpty { return .accepted }
-        // Syntax errors, plus errors parse.y raises from its own rule actions (they are parse-time rejections).
-        let syntax = ["syntax error", "incomplete input", "unrecognized token", "parser stack overflow",
-                      "unterminated", "near \"", "unknown table option", "should come after", "not before",
-                      "too many terms in compound SELECT", "is not an ordered-set aggregate",
-                      "DISTINCT not allowed on ordered-set aggregate", "Recursion limit",
-                      "clause is not allowed on UPDATE or DELETE statements within triggers",
-                      "unknown join type", "hex literal too big", "a JOIN clause is required before", "unsupported use of NULLS",
-                      "cannot use RETURNING in a trigger",
-                      // Raised after parsing, but whatever the schema: the statement can never prepare.
-                      "DISTINCT aggregates must have exactly one argument", "ORDER BY without LIMIT on",
-                      "RETURNING may not use"]
-        return syntax.contains { message.contains($0) } ? .rejected : .accepted
+        return rejectionMessages.contains { message.contains($0) } ? .rejected : .accepted
     }
+
+    /// Error messages that mean SQLite rejected a statement's syntax, whatever the schema: syntax errors, plus
+    /// errors parse.y raises from its own rule actions (they are parse-time rejections).
+    static let rejectionMessages = [
+        "syntax error", "incomplete input", "unrecognized token", "parser stack overflow",
+        "unterminated", "near \"", "unknown table option", "should come after", "not before",
+        "too many terms in compound SELECT", "is not an ordered-set aggregate",
+        "DISTINCT not allowed on ordered-set aggregate", "Recursion limit",
+        "clause is not allowed on UPDATE or DELETE statements within triggers",
+        "unknown join type", "hex literal too big", "a JOIN clause is required before", "unsupported use of NULLS",
+        "cannot use RETURNING in a trigger",
+        // Raised after parsing, but whatever the schema: the statement can never prepare.
+        "DISTINCT aggregates must have exactly one argument", "ORDER BY without LIMIT on",
+        "RETURNING may not use",
+    ]
 
     // MARK: Extraction
 

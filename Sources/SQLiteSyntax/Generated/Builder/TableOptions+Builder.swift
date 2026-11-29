@@ -10,6 +10,7 @@ extension TableOptions.OptionsElement {
     public func build(using builder: inout SyntaxBuilder) throws(SyntaxError) {
         switch self {
             case .strict:
+                try builder.require(SQLiteVersion(3, 37, 0), for: self)
                 builder.add("STRICT")
             case .withoutRowid:
                 try builder.require(SQLiteVersion(3, 8, 2), for: self)

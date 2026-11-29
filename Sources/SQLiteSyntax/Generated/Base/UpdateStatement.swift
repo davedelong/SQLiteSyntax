@@ -61,6 +61,8 @@ public struct UpdateStatement: Syntax {
     }
 
     /// `( join-clause | table-or-subquery { ',' table-or-subquery } )`
+    ///
+    /// Since SQLite 3.33.0.
     public enum From: Syntax {
         /// `join-clause`
         case join(Join)

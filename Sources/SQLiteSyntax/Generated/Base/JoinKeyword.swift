@@ -5,6 +5,8 @@ public enum JoinKeyword: Syntax, CaseIterable {
     /// `'CROSS'`
     case cross
     /// `'FULL'`
+    ///
+    /// Since SQLite 3.39.0.
     case full
     /// `'INNER'`
     case inner
@@ -15,5 +17,7 @@ public enum JoinKeyword: Syntax, CaseIterable {
     /// `'OUTER'`
     case outer
     /// `'RIGHT'`
+    ///
+    /// Since SQLite 3.39.0.
     case right
 }

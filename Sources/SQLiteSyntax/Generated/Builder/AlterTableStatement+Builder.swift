@@ -25,7 +25,6 @@ extension AlterTableStatement.Action {
                 try builder.add(add)
             case .alter(let column, let columnName, let change):
                 try builder.require(SQLiteVersion(3, 52, 0), for: self)
-                if column { try builder.require(SQLiteVersion(3, 2, 0), for: self) }
                 builder.add("ALTER")
                 if column { builder.add("COLUMN") }
                 try builder.add(columnName)
@@ -65,7 +64,7 @@ extension AlterTableStatement.Action.Add {
 
 extension AlterTableStatement.Action.Change {
     public func build(using builder: inout SyntaxBuilder) throws(SyntaxError) {
-        try builder.require(SQLiteVersion(3, 1, 0), for: self)
+        try builder.require(SQLiteVersion(3, 52, 0), for: self)
         switch self {
             case .dropNotNull:
                 builder.add("DROP", "NOT", "NULL")
@@ -87,7 +86,7 @@ extension AlterTableStatement.Action.Drop {
                 builder.add("CONSTRAINT")
                 try builder.add(constraintName)
             case .columnName(let column, let columnName):
-                if column { try builder.require(SQLiteVersion(3, 2, 0), for: self) }
+                try builder.require(SQLiteVersion(3, 35, 0), for: self)
                 if column { builder.add("COLUMN") }
                 try builder.add(columnName)
         }
@@ -102,7 +101,7 @@ extension AlterTableStatement.Action.Rename {
                 builder.add("TO")
                 try builder.add(newTableName)
             case .column(let column, let columnName, let newColumnName):
-                if column { try builder.require(SQLiteVersion(3, 2, 0), for: self) }
+                try builder.require(SQLiteVersion(3, 25, 0), for: self)
                 if column { builder.add("COLUMN") }
                 try builder.add(columnName)
                 builder.add("TO")

@@ -2,6 +2,7 @@
 
 extension Values {
     public func build(using builder: inout SyntaxBuilder) throws(SyntaxError) {
+        try checkVersions(using: &builder)
         builder.add("VALUES")
         try builder.addList(values.items, delimiter: ",")
     }

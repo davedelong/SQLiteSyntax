@@ -2,6 +2,7 @@
 
 extension IndexedColumn {
     public func build(using builder: inout SyntaxBuilder) throws(SyntaxError) {
+        try checkVersions(using: &builder)
         try builder.add(target)
         if let collationName {
             builder.add("COLLATE")

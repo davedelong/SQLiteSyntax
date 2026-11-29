@@ -41,8 +41,6 @@ public struct ColumnConstraint: Syntax {
         ///
         /// Since SQLite 3.31.0.
         /// Not available when SQLite is compiled with `SQLITE_OMIT_GENERATED_COLUMNS`.
-        ///
-        /// - `generatedAlways`: since SQLite 3.31.0.
         case generated(generatedAlways: Bool = false, expression: Expression, storage: Storage? = nil)
         /// `foreign-key-clause`
         case foreignKey(ForeignKey)
@@ -72,12 +70,12 @@ public struct ColumnConstraint: Syntax {
         }
 
         /// `( 'STORED' | 'VIRTUAL' )`
+        ///
+        /// Since SQLite 3.31.0.
         public enum Storage: Syntax, CaseIterable {
             /// `'STORED'`
             case stored
             /// `'VIRTUAL'`
-            ///
-            /// Since SQLite 3.3.7.
             case virtual
         }
     }

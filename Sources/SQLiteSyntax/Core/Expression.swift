@@ -21,6 +21,9 @@ public indirect enum Expression: Syntax {
     ///
     /// Since SQLite 3.47.0, and only in builds compiled with `SQLITE_ENABLE_ORDERED_SET_AGGREGATES`.
     case orderedSetAggregate(Name<Function>, arguments: [Expression], withinGroup: Expression, filter: Filter? = nil, over: Over? = nil)
+    /// `( a , b … )`: one expression in parentheses, or a row value of several.
+    ///
+    /// Row values (more than one expression) since SQLite 3.15.0.
     case expressionList(List<Expression>)
     /// `CAST(x AS type)`; the type may be empty, `CAST(x AS )`, as parse.y allows.
     case cast(Expression, as: TypeName?)
@@ -110,6 +113,7 @@ public indirect enum Expression: Syntax {
                 try builder.add(filter)
                 try builder.add(over)
             case .expressionList(let list):
+                if list.count > 1 { try builder.require(SQLiteVersion(3, 15, 0), for: self) }
                 try builder.add(group: list)
             case .cast(let val, as: let type):
                 builder.add("CAST", "(")

@@ -6,6 +6,7 @@ extension JoinKeyword {
             case .cross:
                 builder.add("CROSS")
             case .full:
+                try builder.require(SQLiteVersion(3, 39, 0), for: self)
                 builder.add("FULL")
             case .inner:
                 builder.add("INNER")
@@ -16,6 +17,7 @@ extension JoinKeyword {
             case .outer:
                 builder.add("OUTER")
             case .right:
+                try builder.require(SQLiteVersion(3, 39, 0), for: self)
                 builder.add("RIGHT")
         }
     }

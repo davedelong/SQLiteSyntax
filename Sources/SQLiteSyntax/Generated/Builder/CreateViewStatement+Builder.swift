@@ -4,6 +4,7 @@ extension CreateViewStatement {
     public func build(using builder: inout SyntaxBuilder) throws(SyntaxError) {
         try builder.disallow(.omitView, for: self)
         if ifNotExists { try builder.require(SQLiteVersion(3, 3, 0), for: self) }
+        if columnNameList != nil { try builder.require(SQLiteVersion(3, 9, 0), for: self) }
         builder.add("CREATE")
         if let create {
             try builder.add(create)

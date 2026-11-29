@@ -3,6 +3,7 @@
 extension Upsert {
     public func build(using builder: inout SyntaxBuilder) throws(SyntaxError) {
         try builder.require(SQLiteVersion(3, 24, 0), for: self)
+        try checkVersions(using: &builder)
         try builder.addList(clauses.items)
     }
 }

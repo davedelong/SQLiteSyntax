@@ -9,6 +9,8 @@ public indirect enum TableOrSubquery: Syntax {
     /// `'(' ( ( join-clause | table-or-subquery { ',' table-or-subquery } ) ')' [ [ 'AS' ] table-alias ] | select-stmt ')' | select-stmt ')' [ 'AS' ] table-alias )`
     case parenthesized(Parenthesized)
     /// `[ schema-name '.' ] table-function-name '(' [ expr { ',' expr } ] ')' [ [ 'AS' ] table-alias ]`
+    ///
+    /// Since SQLite 3.9.0.
     case tableFunctionName(schemaName: Name<Schema>? = nil, tableFunctionName: Name<Function>, expressions: List<Expression>? = nil, tableAlias: TableAlias? = nil)
     /// `[ schema-name '.' ] table-name [ ( index-hint | [ 'AS' ] table-alias [ index-hint ] ) ]`
     case tableName(schemaName: Name<Schema>? = nil, tableName: Name<Table>, suffix: Suffix? = nil)
@@ -54,6 +56,8 @@ public indirect enum TableOrSubquery: Syntax {
     }
 
     /// `[ 'AS' ] table-alias`
+    ///
+    /// Since SQLite 3.9.0.
     public struct TableAlias: Syntax {
         public var `as`: Bool = false
         public var tableAlias: Name<Table>

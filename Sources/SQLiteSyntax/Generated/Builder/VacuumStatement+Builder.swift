@@ -4,6 +4,7 @@ extension VacuumStatement {
     public func build(using builder: inout SyntaxBuilder) throws(SyntaxError) {
         try builder.disallow(.omitVacuum, for: self)
         try builder.disallow(.omitAttach, for: self)
+        if into != nil { try builder.require(SQLiteVersion(3, 27, 0), for: self) }
         builder.add("VACUUM")
         if let schemaName {
             try builder.add(schemaName)

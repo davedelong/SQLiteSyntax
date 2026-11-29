@@ -25,18 +25,22 @@ extension JoinOperator.Kind {
     public func build(using builder: inout SyntaxBuilder) throws(SyntaxError) {
         switch self {
             case .full:
+                try builder.require(SQLiteVersion(3, 39, 0), for: self)
                 builder.add("FULL")
             case .inner:
                 builder.add("INNER")
             case .left:
                 builder.add("LEFT")
             case .right:
+                try builder.require(SQLiteVersion(3, 39, 0), for: self)
                 builder.add("RIGHT")
             case .fullOuter:
+                try builder.require(SQLiteVersion(3, 39, 0), for: self)
                 builder.add("FULL", "OUTER")
             case .leftOuter:
                 builder.add("LEFT", "OUTER")
             case .rightOuter:
+                try builder.require(SQLiteVersion(3, 39, 0), for: self)
                 builder.add("RIGHT", "OUTER")
         }
     }

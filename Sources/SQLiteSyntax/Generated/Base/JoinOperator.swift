@@ -28,18 +28,26 @@ public enum JoinOperator: Syntax {
     /// `( 'FULL' | 'INNER' | 'LEFT' | 'RIGHT' | 'FULL' 'OUTER' | 'LEFT' 'OUTER' | 'RIGHT' 'OUTER' )`
     public enum Kind: Syntax, CaseIterable {
         /// `'FULL'`
+        ///
+        /// Since SQLite 3.39.0.
         case full
         /// `'INNER'`
         case inner
         /// `'LEFT'`
         case left
         /// `'RIGHT'`
+        ///
+        /// Since SQLite 3.39.0.
         case right
         /// `'FULL' 'OUTER'`
+        ///
+        /// Since SQLite 3.39.0.
         case fullOuter
         /// `'LEFT' 'OUTER'`
         case leftOuter
         /// `'RIGHT' 'OUTER'`
+        ///
+        /// Since SQLite 3.39.0.
         case rightOuter
     }
 }

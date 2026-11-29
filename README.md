@@ -55,3 +55,14 @@ SQLite source checkout at `../sqlite`:
 ```bash
 SQLITE_CORPUS=1 swift test -c release --filter CorpusTests
 ```
+
+To check the library's version requirements against real releases, `BinaryAgreementTests` runs a set of
+statements through every precompiled macOS `sqlite3` that sqlite.org still publishes (listed in
+`Tests/ParsingTests/macos-binaries.csv`, 3.5.3 onwards). Each statement must run in a release exactly when
+`sql(sqliteVersion:options:)` builds it for that release and the compile-time options its shell reports. The first
+run downloads about 200 MB into `~/Library/Caches/SQLiteSyntaxTests/binaries` (or `$SQLITE_BINARIES_CACHE`).
+32-bit builds (most releases before 3.27.0) can't run on current macOS and are reported as known issues.
+
+```bash
+SQLITE_BINARIES=1 swift test --filter BinaryAgreementTests
+```

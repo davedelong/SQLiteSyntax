@@ -19,6 +19,8 @@ public struct TableOptions: Syntax, ExpressibleByArrayLiteral {
     /// `( 'STRICT' | 'WITHOUT' 'ROWID' )`
     public enum OptionsElement: Syntax, CaseIterable {
         /// `'STRICT'`
+        ///
+        /// Since SQLite 3.37.0.
         case strict
         /// `'WITHOUT' 'ROWID'`
         ///

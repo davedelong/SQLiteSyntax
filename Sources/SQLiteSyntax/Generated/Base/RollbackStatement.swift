@@ -25,9 +25,8 @@ public struct RollbackStatement: Syntax {
 
     /// `'TO' [ 'SAVEPOINT' ] savepoint-name`
     ///
-    /// Since SQLite 3.1.0.
+    /// Since SQLite 3.6.8.
     public struct To: Syntax {
-        /// Since SQLite 3.6.8.
         public var savepoint: Bool = false
         public var savepointName: Name<Savepoint>
 

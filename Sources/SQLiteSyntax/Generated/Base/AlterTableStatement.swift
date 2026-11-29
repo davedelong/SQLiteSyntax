@@ -25,8 +25,6 @@ public struct AlterTableStatement: Syntax {
         /// `'ALTER' [ 'COLUMN' ] column-name ( 'DROP' 'NOT' 'NULL' | 'SET' 'NOT' 'NULL' [ conflict-clause ] )`
         ///
         /// Since SQLite 3.52.0.
-        ///
-        /// - `column`: since SQLite 3.2.0.
         case alter(column: Bool = false, columnName: Name<Column>, change: Change)
         /// `'DROP' ( 'CONSTRAINT' constraint-name | [ 'COLUMN' ] column-name )`
         case drop(Drop)
@@ -44,6 +42,8 @@ public struct AlterTableStatement: Syntax {
         }
 
         /// `( 'DROP' 'NOT' 'NULL' | 'SET' 'NOT' 'NULL' [ conflict-clause ] )`
+        ///
+        /// Since SQLite 3.52.0.
         public enum Change: Syntax {
             /// `'DROP' 'NOT' 'NULL'`
             case dropNotNull
@@ -59,7 +59,7 @@ public struct AlterTableStatement: Syntax {
             case constraint(Name<Any>)
             /// `[ 'COLUMN' ] column-name`
             ///
-            /// - `column`: since SQLite 3.2.0.
+            /// Since SQLite 3.35.0.
             case columnName(column: Bool = false, columnName: Name<Column>)
         }
 
@@ -69,7 +69,7 @@ public struct AlterTableStatement: Syntax {
             case table(Name<Table>)
             /// `[ 'COLUMN' ] column-name 'TO' new-column-name`
             ///
-            /// - `column`: since SQLite 3.2.0.
+            /// Since SQLite 3.25.0.
             case column(column: Bool = false, columnName: Name<Column>, newColumnName: Name<Column>)
         }
     }

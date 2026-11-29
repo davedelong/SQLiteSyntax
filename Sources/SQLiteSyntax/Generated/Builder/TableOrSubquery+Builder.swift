@@ -7,6 +7,7 @@ extension TableOrSubquery {
                 builder.add("(")
                 try builder.add(parenthesized)
             case .tableFunctionName(let schemaName, let tableFunctionName, let expressions, let tableAlias):
+                try builder.require(SQLiteVersion(3, 9, 0), for: self)
                 if let schemaName {
                     try builder.add(schemaName)
                     builder.add(".")
@@ -71,6 +72,7 @@ extension TableOrSubquery.Parenthesized.TableAlias {
 
 extension TableOrSubquery.TableAlias {
     public func build(using builder: inout SyntaxBuilder) throws(SyntaxError) {
+        try builder.require(SQLiteVersion(3, 9, 0), for: self)
         if `as` { builder.add("AS") }
         try builder.add(tableAlias)
     }

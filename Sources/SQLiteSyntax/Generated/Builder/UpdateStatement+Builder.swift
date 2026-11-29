@@ -68,6 +68,7 @@ extension UpdateStatement.SetElement.Target {
 
 extension UpdateStatement.From {
     public func build(using builder: inout SyntaxBuilder) throws(SyntaxError) {
+        try builder.require(SQLiteVersion(3, 33, 0), for: self)
         switch self {
             case .join(let join):
                 try builder.add(join)

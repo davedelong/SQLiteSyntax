@@ -37,12 +37,48 @@ struct VersionRequirementTests {
         ("ALTER TABLE t ADD CONSTRAINT c CHECK (a > 0)", SQLiteVersion(3, 52, 0)),
         ("ALTER TABLE t DROP CONSTRAINT c", SQLiteVersion(3, 52, 0)),
         ("ALTER TABLE t ALTER COLUMN a SET NOT NULL", SQLiteVersion(3, 52, 0)),
+        ("ALTER TABLE t ALTER a DROP NOT NULL", SQLiteVersion(3, 52, 0)),
+        ("ALTER TABLE t RENAME COLUMN a TO b", SQLiteVersion(3, 25, 0)),
+        ("ALTER TABLE t RENAME a TO b", SQLiteVersion(3, 25, 0)),
+        ("ALTER TABLE t DROP COLUMN a", SQLiteVersion(3, 35, 0)),
+        ("ALTER TABLE t DROP a", SQLiteVersion(3, 35, 0)),
+        ("CREATE INDEX i ON t (a) WHERE b > 0", SQLiteVersion(3, 8, 0)),
+        ("SELECT * FROM (VALUES (1, 2))", SQLiteVersion(3, 8, 3)),
+        ("CREATE VIEW v (x, y) AS SELECT a, b FROM t", SQLiteVersion(3, 9, 0)),
+        ("CREATE INDEX i ON t (a + b)", SQLiteVersion(3, 9, 0)),
+        ("SELECT * FROM pragma_table_info('t')", SQLiteVersion(3, 9, 0)),
+        ("VACUUM INTO 'copy.db'", SQLiteVersion(3, 27, 0)),
+        ("CREATE TABLE t (a INTEGER PRIMARY KEY) STRICT", SQLiteVersion(3, 37, 0)),
+        ("SELECT * FROM t RIGHT JOIN u ON t.a = u.a", SQLiteVersion(3, 39, 0)),
+        ("SELECT * FROM t FULL OUTER JOIN u USING (a)", SQLiteVersion(3, 39, 0)),
+        ("SELECT * FROM t LEFT RIGHT JOIN u ON t.a = u.a", SQLiteVersion(3, 39, 0)),
+        ("SELECT group_concat(a ORDER BY b) FROM t", SQLiteVersion(3, 44, 0)),
+        ("SELECT count(ORDER BY a) FROM t", SQLiteVersion(3, 44, 0)),
+        // Dated by hand-written checks, by how many parts there are (codegen.json `versionChecks`).
+        ("INSERT INTO t VALUES (1)", SQLiteVersion(3, 0, 0)),
+        ("INSERT INTO t VALUES (1), (2)", SQLiteVersion(3, 7, 11)),
+        ("INSERT INTO t VALUES (1) ON CONFLICT DO NOTHING", SQLiteVersion(3, 24, 0)),
+        ("INSERT INTO t VALUES (1) ON CONFLICT (a) DO NOTHING ON CONFLICT DO NOTHING", SQLiteVersion(3, 35, 0)),
+        ("CREATE INDEX i ON t (a COLLATE NOCASE DESC, b)", SQLiteVersion(3, 0, 0)),
+        ("CREATE INDEX i ON t (t.a)", SQLiteVersion(3, 9, 0)),
+        ("SELECT (a) FROM t", SQLiteVersion(3, 0, 0)),
+        ("SELECT * FROM t WHERE (a, b) = (1, 2)", SQLiteVersion(3, 15, 0)),
         // Hand-written expressions.
         ("SELECT count(a) FILTER (WHERE a > 0) FROM t", SQLiteVersion(3, 30, 0)),
         ("SELECT count(a) FILTER (WHERE a > 0) OVER () FROM t", SQLiteVersion(3, 25, 0)),
         ("SELECT a -> '$.x', a ->> '$.y' FROM t", SQLiteVersion(3, 38, 0)),
         ("SELECT a IS NOT DISTINCT FROM b FROM t", SQLiteVersion(3, 39, 0)),
     ]
+
+    /// A nested part of a statement carries the date of the case that stores it, even built on its own.
+    @Test func nestedPartsKnowTheirRelease() throws {
+        typealias Action = AlterTableStatement.Action
+        #expect(Action.Change.dropNotNull.minimumRequiredVersion == SQLiteVersion(3, 52, 0))
+        #expect(throws: SyntaxError.self) { try Action.Change.dropNotNull.sql(sqliteVersion: SQLiteVersion(3, 51, 0)) }
+        #expect(Action.Drop.columnName(columnName: "a").minimumRequiredVersion == SQLiteVersion(3, 35, 0))
+        #expect(Action.Rename.column(columnName: "a", newColumnName: "b").minimumRequiredVersion == SQLiteVersion(3, 25, 0))
+        #expect(ColumnConstraint.Constraint.Storage.virtual.minimumRequiredVersion == SQLiteVersion(3, 31, 0))
+    }
 
     @Test(arguments: cases)
     func buildingRequiresTheReleaseThatIntroducedTheSyntax(_ sql: String, _ required: SQLiteVersion) throws {

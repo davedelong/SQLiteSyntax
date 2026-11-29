@@ -27,6 +27,7 @@ extension SelectCore {
                     try builder.addList(window.items, delimiter: ",")
                 }
             case .values(let values):
+                try builder.require(SQLiteVersion(3, 8, 3), for: self)
                 try builder.add(values)
         }
     }
