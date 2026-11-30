@@ -49,6 +49,9 @@ public struct AlterTableStatement: Syntax {
             case dropNotNull
             /// `'SET' 'NOT' 'NULL' [ conflict-clause ]`
             case setNotNull(Conflict? = nil)
+
+            /// `'SET' 'NOT' 'NULL' [ conflict-clause ]`, with every optional part left out.
+            public static var setNotNull: Self { .setNotNull() }
         }
 
         /// `( 'CONSTRAINT' constraint-name | [ 'COLUMN' ] column-name )`

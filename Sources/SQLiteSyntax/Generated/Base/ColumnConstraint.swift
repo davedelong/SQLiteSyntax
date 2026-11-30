@@ -47,6 +47,18 @@ public struct ColumnConstraint: Syntax {
         /// `deferrable-clause`
         case deferrable(Deferrable)
 
+        /// `'NOT' 'NULL' conflict-clause`, with every optional part left out.
+        public static var notNull: Self { .notNull() }
+
+        /// `'NULL' conflict-clause`, with every optional part left out.
+        public static var null: Self { .null() }
+
+        /// `'PRIMARY' 'KEY' [ ( 'ASC' | 'DESC' ) ] conflict-clause [ 'AUTOINCREMENT' ]`, with every optional part left out.
+        public static var primaryKey: Self { .primaryKey() }
+
+        /// `'UNIQUE' conflict-clause`, with every optional part left out.
+        public static var unique: Self { .unique() }
+
         /// `( '(' expr ')' | literal-value | signed-number | ( '+' | '-' ) literal-value | name )`
         public enum Default: Syntax {
             /// `'(' expr ')'`

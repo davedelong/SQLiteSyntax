@@ -31,6 +31,9 @@ public struct InsertStatement: Syntax {
         /// `'REPLACE'`
         case replace
 
+        /// `'INSERT' [ 'OR' ( 'ABORT' | 'FAIL' | 'IGNORE' | 'REPLACE' | 'ROLLBACK' ) ]`, with every optional part left out.
+        public static var insert: Self { .insert() }
+
         /// `( 'ABORT' | 'FAIL' | 'IGNORE' | 'REPLACE' | 'ROLLBACK' )`
         public enum Or: Syntax, CaseIterable {
             /// `'ABORT'`

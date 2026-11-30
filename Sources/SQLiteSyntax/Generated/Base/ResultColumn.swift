@@ -7,6 +7,9 @@ public enum ResultColumn: Syntax {
     /// `expr [ [ 'AS' ] column-alias ]`
     case expression(expression: Expression, columnAlias: ColumnAlias? = nil)
 
+    /// `[ table-name '.' ] '*'`, with every optional part left out.
+    public static var star: Self { .star() }
+
     /// `[ 'AS' ] column-alias`
     public struct ColumnAlias: Syntax {
         public var `as`: Bool = false

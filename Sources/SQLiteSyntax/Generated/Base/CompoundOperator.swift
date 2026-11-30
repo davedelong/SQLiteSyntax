@@ -10,4 +10,7 @@ public enum CompoundOperator: Syntax {
     case intersect
     /// `'UNION' [ 'ALL' ]`
     case union(all: Bool = false)
+
+    /// `'UNION' [ 'ALL' ]`, with every optional part left out.
+    public static var union: Self { .union() }
 }

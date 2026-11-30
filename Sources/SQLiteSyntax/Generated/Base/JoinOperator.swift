@@ -15,6 +15,12 @@ public enum JoinOperator: Syntax {
     /// `join-keyword { join-keyword } 'JOIN'`
     case keywords(List<JoinKeyword>)
 
+    /// `[ 'NATURAL' ] 'CROSS' 'JOIN'`, with every optional part left out.
+    public static var crossJoin: Self { .crossJoin() }
+
+    /// `[ 'NATURAL' ] [ ( 'FULL' | 'INNER' | 'LEFT' | 'RIGHT' | 'FULL' 'OUTER' | 'LEFT' 'OUTER' | 'RIGHT' 'OUTER' ) ] 'JOIN'`, with every optional part left out.
+    public static var join: Self { .join() }
+
     public func validate() throws(SyntaxError) {
         switch self {
             case .keywords(let joinKeywords):

@@ -28,6 +28,19 @@ struct PublicAPITests {
         #expect(try orderBy.sql(sqliteVersion: nil) == "ORDER BY a DESC , b")
     }
 
+    @Test func casesWhoseValuesAreAllOptionalCanLeaveThemOut() throws {
+        typealias Constraint = ColumnConstraint.Constraint
+        let notNull: Constraint = .notNull
+        #expect(notNull == .notNull(nil))
+        #expect(try notNull.sql(sqliteVersion: nil) == "NOT NULL")
+        #expect(Constraint.primaryKey == .primaryKey(sortDirection: nil, conflict: nil, autoincrement: false))
+        // Matching on the bare name still matches every payload.
+        guard case .notNull = Constraint.notNull(.abort) else {
+            Issue.record("`.notNull` didn't match `.notNull(ON CONFLICT ABORT)`")
+            return
+        }
+    }
+
     @Test func syntaxValuesAreHashable() throws {
         let sql = "SELECT CASE a WHEN 1 THEN 'x' ELSE 'y' END FROM t JOIN u USING (id) WHERE b IN (1, 2) LIMIT 3"
         let first = try SQLStatement(parsing: sql)

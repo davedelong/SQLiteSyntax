@@ -66,6 +66,9 @@ public struct CreateTriggerStatement: Syntax {
         case insert
         /// `'UPDATE' [ 'OF' column-name { ',' column-name } ]`
         case update(List<Name<Column>>? = nil)
+
+        /// `'UPDATE' [ 'OF' column-name { ',' column-name } ]`, with every optional part left out.
+        public static var update: Self { .update() }
     }
 
     /// `( 'FOR' 'EACH' 'ROW' [ 'WHEN' expr ] | 'WHEN' expr )`
@@ -74,6 +77,9 @@ public struct CreateTriggerStatement: Syntax {
         case forEachRow(Expression? = nil)
         /// `'WHEN' expr`
         case when(Expression)
+
+        /// `'FOR' 'EACH' 'ROW' [ 'WHEN' expr ]`, with every optional part left out.
+        public static var forEachRow: Self { .forEachRow() }
     }
 
     /// `( delete-stmt | insert-stmt | select-stmt | update-stmt )`
