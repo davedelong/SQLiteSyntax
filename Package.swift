@@ -24,7 +24,7 @@ let package = Package(
             name: "ParsingTests",
             dependencies: ["SQLiteSyntax"],
             // Every precompiled macOS sqlite3 on sqlite.org, for BinaryAgreementTests.
-            resources: [.copy("macos-binaries.csv")]
+            resources: [.copy("macos-binaries.json")]
         ),
     ]
 )

@@ -5,7 +5,7 @@ import Testing
 /// Agreement with every precompiled macOS `sqlite3` that sqlite.org still publishes, on which releases can run
 /// which syntax.
 ///
-/// For each release in `macos-binaries.csv`, the library decides whether each statement in `statements` can run
+/// For each release in `macos-binaries.json`, the library decides whether each statement in `statements` can run
 /// there: `sql(sqliteVersion:options:)` with the release's version and the compile-time options its shell reports.
 /// That release's real `sqlite3` then runs the statement, and the two must agree: no syntax error where the library
 /// builds it, a syntax error (or another parse-time rejection) where it throws.
@@ -28,10 +28,26 @@ struct BinaryAgreementTests {
 
     // MARK: The binaries
 
-    struct Binary: Sendable, CustomTestStringConvertible {
+    /// One release in `macos-binaries.json`, with its downloadable builds.
+    struct Binary: Decodable, Sendable, CustomTestStringConvertible {
+        /// A downloadable archive (or, before 3.6.21, a gzipped executable).
+        struct Build: Decodable, Sendable {
+            var url: URL
+            /// The download's size, as sqlite.org reported it.
+            var bytes: Int
+        }
+
+        /// As SQLite writes it, e.g. `3.6.14.1`.
         var version: String
+        /// The release date, `YYYY-MM-DD`.
         var date: String
-        var url: URL
+        /// Every release has an Intel build: x86 (32-bit before 3.27.0, apart from 3.7.0.1 and 3.7.10), then x64.
+        var intel: Build
+        /// From 3.50.3.
+        var arm64: Build?
+
+        /// The build the test runs: Apple silicon where there is one.
+        var url: URL { (arm64 ?? intel).url }
 
         var testDescription: String { "\(version) (\(url.lastPathComponent))" }
 
@@ -42,18 +58,25 @@ struct BinaryAgreementTests {
         }
     }
 
-    /// `macos-binaries.csv`: version, date, Intel URL and size, Apple silicon URL and size (may be empty).
-    static let binaries: [Binary] = {
-        guard let url = Bundle.module.url(forResource: "macos-binaries", withExtension: "csv"),
-              let text = try? String(contentsOf: url, encoding: .utf8) else { return [] }
-        // `\r\n` is one Character in Swift, so split on any newline rather than on "\n".
-        return text.split(whereSeparator: \.isNewline).dropFirst().compactMap { line in
-            let fields = line.split(separator: ",", omittingEmptySubsequences: false).map(String.init)
-            guard fields.count >= 6 else { return nil }
-            let chosen = fields[4].isEmpty ? fields[2] : fields[4]
-            return URL(string: chosen).map { Binary(version: fields[0], date: fields[1], url: $0) }
+    /// Every release in `macos-binaries.json`, oldest first.
+    static func loadBinaries() throws -> [Binary] {
+        guard let url = Bundle.module.url(forResource: "macos-binaries", withExtension: "json") else {
+            throw CocoaError(.fileNoSuchFile, userInfo: [NSFilePathErrorKey: "macos-binaries.json"])
         }
-    }()
+        return try JSONDecoder().decode([Binary].self, from: Data(contentsOf: url))
+    }
+
+    /// Empty if the list can't be read; `binaryListDecodes` reports why.
+    static let binaries: [Binary] = (try? loadBinaries()) ?? []
+
+    /// Not opt-in: a list that doesn't decode would otherwise only show up as an opt-in run with no test cases.
+    @Test func binaryListDecodes() throws {
+        let binaries = try Self.loadBinaries()
+        #expect(binaries.count == 199)
+        #expect(binaries.first?.version == "3.5.3")
+        #expect(binaries.filter { $0.arm64 != nil }.first?.version == "3.50.3")
+        #expect(binaries.map(\.date) == binaries.map(\.date).sorted())
+    }
 
     static let cache: URL = {
         if let path = ProcessInfo.processInfo.environment["SQLITE_BINARIES_CACHE"] {
