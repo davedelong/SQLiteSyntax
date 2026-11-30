@@ -15,6 +15,71 @@ public struct ColumnConstraint: Syntax {
         self.constraint = constraint
     }
 
+    /// `'CHECK' '(' expr ')'`, optionally named.
+    public static func check(name: Name<Any>? = nil, _ check: Expression) -> Self {
+        Self(name: name, constraint: .check(check))
+    }
+
+    /// `'COLLATE' collation-name`, optionally named.
+    public static func collate(name: Name<Any>? = nil, _ collationName: Name<Collation>) -> Self {
+        Self(name: name, constraint: .collate(collationName))
+    }
+
+    /// `'DEFAULT' ( '(' expr ')' | literal-value | signed-number | ( '+' | '-' ) literal-value | name )`, optionally named.
+    public static func `default`(name: Name<Any>? = nil, _ `default`: Constraint.Default) -> Self {
+        Self(name: name, constraint: .`default`(`default`))
+    }
+
+    /// `'NOT' 'NULL' conflict-clause`, optionally named.
+    public static func notNull(name: Name<Any>? = nil, _ conflict: Conflict? = nil) -> Self {
+        Self(name: name, constraint: .notNull(conflict))
+    }
+
+    /// `'NOT' 'NULL' conflict-clause`, unnamed and with every optional part left out.
+    public static var notNull: Self { Self(constraint: .notNull()) }
+
+    /// `'NULL' conflict-clause`, optionally named.
+    public static func null(name: Name<Any>? = nil, _ conflict: Conflict? = nil) -> Self {
+        Self(name: name, constraint: .null(conflict))
+    }
+
+    /// `'NULL' conflict-clause`, unnamed and with every optional part left out.
+    public static var null: Self { Self(constraint: .null()) }
+
+    /// `'PRIMARY' 'KEY' [ ( 'ASC' | 'DESC' ) ] conflict-clause [ 'AUTOINCREMENT' ]`, optionally named.
+    public static func primaryKey(name: Name<Any>? = nil, sortDirection: SortDirection? = nil, conflict: Conflict? = nil, autoincrement: Bool = false) -> Self {
+        Self(name: name, constraint: .primaryKey(sortDirection: sortDirection, conflict: conflict, autoincrement: autoincrement))
+    }
+
+    /// `'PRIMARY' 'KEY' [ ( 'ASC' | 'DESC' ) ] conflict-clause [ 'AUTOINCREMENT' ]`, unnamed and with every optional part left out.
+    public static var primaryKey: Self { Self(constraint: .primaryKey()) }
+
+    /// `'UNIQUE' conflict-clause`, optionally named.
+    public static func unique(name: Name<Any>? = nil, _ conflict: Conflict? = nil) -> Self {
+        Self(name: name, constraint: .unique(conflict))
+    }
+
+    /// `'UNIQUE' conflict-clause`, unnamed and with every optional part left out.
+    public static var unique: Self { Self(constraint: .unique()) }
+
+    /// `[ 'GENERATED' 'ALWAYS' ] 'AS' '(' expr ')' [ ( 'STORED' | 'VIRTUAL' ) ]`, optionally named.
+    ///
+    /// Since SQLite 3.31.0.
+    /// Not available when SQLite is compiled with `SQLITE_OMIT_GENERATED_COLUMNS`.
+    public static func generated(name: Name<Any>? = nil, generatedAlways: Bool = false, expression: Expression, storage: Constraint.Storage? = nil) -> Self {
+        Self(name: name, constraint: .generated(generatedAlways: generatedAlways, expression: expression, storage: storage))
+    }
+
+    /// `foreign-key-clause`, optionally named.
+    public static func foreignKey(name: Name<Any>? = nil, _ foreignKey: ForeignKey) -> Self {
+        Self(name: name, constraint: .foreignKey(foreignKey))
+    }
+
+    /// `deferrable-clause`, optionally named.
+    public static func deferrable(name: Name<Any>? = nil, _ deferrable: Deferrable) -> Self {
+        Self(name: name, constraint: .deferrable(deferrable))
+    }
+
     public func validate() throws(SyntaxError) {
         try checkRestrictions()
     }

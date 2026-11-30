@@ -15,7 +15,7 @@ extension ColumnDefinition {
     public static func primaryKey(_ name: Name<Column>, type: TypeName, autoincrement: Bool = false) -> Self {
         ColumnDefinition(name: name, typeName: type, constraints: [
             .notNull,
-            .init(constraint: .primaryKey(autoincrement: autoincrement))
+            .primaryKey(autoincrement: autoincrement)
         ])
     }
     
@@ -23,7 +23,7 @@ extension ColumnDefinition {
         var clause = ForeignKey(foreignTable: references, columns: ColumnNameList(columnNames: [column]))
         if let onUpdate { clause.actions.append(.on(on: .update, action: onUpdate)) }
         if let onDelete { clause.actions.append(.on(on: .delete, action: onDelete)) }
-        var definition = ColumnDefinition(name: name, typeName: type, constraints: [.init(constraint: .foreignKey(clause))])
+        var definition = ColumnDefinition(name: name, typeName: type, constraints: [.foreignKey(clause)])
         if canBeNull == false {
             definition.constraints.append(.notNull)
         }
@@ -51,18 +51,7 @@ extension ColumnDefinition {
             constraints.append(.notNull)
         }
         if let defaultValue {
-            constraints.append(.init(constraint: .default(defaultValue)))
+            constraints.append(.default(defaultValue))
         }
-    }
-}
-
-extension ColumnConstraint {
-    
-    public static var notNull: Self {
-        .init(constraint: .notNull())
-    }
-    
-    public static var unique: Self {
-        .init(constraint: .unique())
     }
 }

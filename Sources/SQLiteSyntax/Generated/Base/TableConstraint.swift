@@ -14,6 +14,21 @@ public struct TableConstraint: Syntax {
         self.constraint = constraint
     }
 
+    /// `'CHECK' '(' expr ')' conflict-clause`, optionally named.
+    public static func check(name: Name<Any>? = nil, check: Expression, conflict: Conflict? = nil) -> Self {
+        Self(name: name, constraint: .check(check: check, conflict: conflict))
+    }
+
+    /// `'FOREIGN' 'KEY' column-name-list foreign-key-clause`, optionally named.
+    public static func foreignKey(name: Name<Any>? = nil, columnNameList: ColumnNameList, foreignKey: ForeignKey) -> Self {
+        Self(name: name, constraint: .foreignKey(columnNameList: columnNameList, foreignKey: foreignKey))
+    }
+
+    /// `( 'PRIMARY' 'KEY' '(' indexed-column 'AUTOINCREMENT' | ( 'PRIMARY' 'KEY' | 'UNIQUE' ) '(' indexed-column { ',' indexed-column } ) ')' conflict-clause`, optionally named.
+    public static func key(name: Name<Any>? = nil, columns: Constraint.Columns, conflict: Conflict? = nil) -> Self {
+        Self(name: name, constraint: .key(columns: columns, conflict: conflict))
+    }
+
     public func validate() throws(SyntaxError) {
         try checkRestrictions()
     }

@@ -41,6 +41,23 @@ struct PublicAPITests {
         }
     }
 
+    @Test func constraintsCanBeWrittenByTheirKind() throws {
+        let constraints: [ColumnConstraint] = [
+            .primaryKey(sortDirection: .descending, autoincrement: true),
+            .notNull,
+            .unique(.replace),
+            .check(name: Name(value: "positive"), try Expression(parsing: "a > 0")),
+            .default(name: Name(value: "d"), .literalValue(.null)),
+        ]
+        #expect(constraints[1] == ColumnConstraint(constraint: .notNull(nil)))
+        #expect(try constraints.map { try $0.sql(sqliteVersion: nil) } == [
+            "PRIMARY KEY DESC AUTOINCREMENT", "NOT NULL", "UNIQUE ON CONFLICT REPLACE",
+            "CONSTRAINT positive CHECK ( a > 0 )", "CONSTRAINT d DEFAULT NULL",
+        ])
+        let key: TableConstraint = .key(name: Name(value: "pk"), columns: .list(kind: .primaryKey, indexedColumns: [try IndexedColumn(parsing: "a"), try IndexedColumn(parsing: "b")]))
+        #expect(try key.sql(sqliteVersion: nil) == "CONSTRAINT pk PRIMARY KEY ( a , b )")
+    }
+
     @Test func syntaxValuesAreHashable() throws {
         let sql = "SELECT CASE a WHEN 1 THEN 'x' ELSE 'y' END FROM t JOIN u USING (id) WHERE b IN (1, 2) LIMIT 3"
         let first = try SQLStatement(parsing: sql)
